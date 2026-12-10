@@ -1,18 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Budget Overview | Smart Expense Tracker</title>
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <link rel="stylesheet" th:href="@{/css/budget-overview.css}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Overview | Smart Expense Tracker</title>
+<link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" th:href="@{/css/budget-overview.css}">
 </head>
-
 <body>
 
 <div class="dashboard">
@@ -60,17 +54,19 @@
             </div>
         </div>
 
-        <form th:action="@{/budget/budget-overview}" method="get"
+        <form th:action="@{/budget/calculateBudget}" method="get"
               class="filter-form">
 
            <div class="filter-field">
-             <label for="month">Category</label>
-               <select id="categories"
-                            th:field="*{categories}" >
-                        <option value="">Select expense category</option>
+             <label for="categoryId">Category</label>
+               <select id="categoryId"  name="categoryId" >
+                        <option value="">All Categories</option>
+                        
                         <option th:each="category : ${categories}"
                                 th:value="${category.id}"
                                 th:text="${category.name}">
+                                th:selected="${selectedCategoryId != null
+                                         and selectedCategoryId == category.id}">
                         </option>
                </select>
            </div>

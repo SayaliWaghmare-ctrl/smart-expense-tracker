@@ -115,8 +115,14 @@ public class BudgetController {
 		return "redirect:/budget/budget-list";		
 	}
 	
-	@GetMapping("/budget-overview")
-	public String budgetOverview( @RequestParam(required = false) Integer month,@RequestParam(required = false) Integer year,
+	
+	/*
+	 * @GetMapping("/budget-overview") public String budgetOverview(Model model) {
+	 * return "budget/budget-overview"; }
+	 */
+	
+	@GetMapping({"/budget-overview", "/calculateBudget"})
+	public String calculateBudget( @RequestParam(required = false) Integer month,@RequestParam(required = false) Integer year,
 	                              Model model,@RequestParam(required = false)Long categoryId,Authentication authentication)
 	{
 		 // Set default month and year
@@ -159,9 +165,9 @@ public class BudgetController {
         model.addAttribute("selectedMonth", month);
         model.addAttribute("selectedYear", year);
         model.addAttribute("selectedCategoryId", categoryId);
-        model.addAttribute("budgetAmount", budgetAmount);
-        model.addAttribute("spentAmount", spentAmount);
-        model.addAttribute("remainingAmount", remainingAmount);
+        model.addAttribute("totalBudget", budgetAmount);
+        model.addAttribute("totalSpent", spentAmount);
+        model.addAttribute("remainingBudget", remainingAmount);
         model.addAttribute("usagePercentage", usagePercentage);
 	    
 	    // IMPORTANT: Always provide a list, even if it is empty
@@ -169,4 +175,6 @@ public class BudgetController {
 
 		return "budget/budget-overview";	
 	}
+	
+	
 }

@@ -31,7 +31,9 @@ import jakarta.persistence.UniqueConstraint;
         )
     }
 )
-public class Budget {
+
+
+  public class Budget {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
