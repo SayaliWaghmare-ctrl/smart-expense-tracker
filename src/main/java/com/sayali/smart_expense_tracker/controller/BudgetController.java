@@ -125,6 +125,9 @@ public class BudgetController {
 	public String calculateBudget( @RequestParam(required = false) Integer month,@RequestParam(required = false) Integer year,
 	                              Model model,@RequestParam(required = false)Long categoryId,Authentication authentication)
 	{
+		
+		String username = authentication.getName();
+		
 		 // Set default month and year
 	    LocalDate today = LocalDate.now();
 	    int currentYear = LocalDate.now().getYear();
@@ -145,14 +148,14 @@ public class BudgetController {
 	            .toList();
 	    
 	    BigDecimal budgetAmount= BigDecimal.TEN;
-	    BigDecimal spentAmount= BigDecimal.TWO;
+	    BigDecimal spentAmount= budgetService.calculateTotalSpent(username, month, year, categoryId);
 	    BigDecimal remainingAmount = budgetAmount.subtract(spentAmount);
 
 	    BigDecimal usagePercentage = BigDecimal.ZERO;
 	    
-	    String username = authentication.getName();
+	    
 
-	    List<Budget> categoryBudgets = budgetService.getBudgetsForOverview(authentication.getName(), month, year, categoryId);
+	    List<Budget> categoryBudgets = budgetService.getBudgetsForOverview(username, month, year, categoryId);
 	    
 	    // Category List
         List<Categories> categories  = categoryRepository.findByUserUsernameAndType(username, CategoryType.EXPENSE);

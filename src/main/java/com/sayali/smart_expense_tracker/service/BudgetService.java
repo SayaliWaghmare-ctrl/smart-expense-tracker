@@ -1,5 +1,6 @@
 package com.sayali.smart_expense_tracker.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.jspecify.annotations.Nullable;
@@ -19,5 +20,7 @@ public interface BudgetService {
 	public @Nullable Object getCategoryBudgets(String username, Integer month, Integer year);
 	
 	public List<Budget> getBudgetsForOverview(String username, int month, int year, Long categoryId);
+	
+	public BigDecimal calculateTotalSpent(String username, Integer month,Integer year, Long categoryId);
 	
 }

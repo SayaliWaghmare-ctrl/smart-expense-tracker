@@ -1,5 +1,6 @@
 package com.sayali.smart_expense_tracker.service;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.sayali.smart_expense_tracker.entity.Budget;
 import com.sayali.smart_expense_tracker.entity.User;
 import com.sayali.smart_expense_tracker.repository.BudgetRepository;
+import com.sayali.smart_expense_tracker.repository.ExpenseRepository;
 import com.sayali.smart_expense_tracker.repository.UserRepository;
 
 @Service
@@ -19,6 +21,9 @@ public class BudgetServiceImpl implements BudgetService{
 	
 	@Autowired
 	BudgetRepository budgetRepository;
+	
+	@Autowired
+	ExpenseRepository expenseRepository;
 	
 	@Override
 	public Budget createBudget(Budget budget, String username) {
@@ -76,6 +81,12 @@ public class BudgetServiceImpl implements BudgetService{
 	public List<Budget> getBudgetsForOverview(String username, int month, int year, Long categoryId) {
 		
 		return budgetRepository.findBudgetsForOverview(username, month, year, categoryId);
+	}
+
+	@Override
+	public BigDecimal calculateTotalSpent(String username, Integer month, Integer year, Long categoryId) {
+		// TODO Auto-generated method stub
+		return expenseRepository.calculateTotalSpent(username, month, year, categoryId);
 	}
 
 	
