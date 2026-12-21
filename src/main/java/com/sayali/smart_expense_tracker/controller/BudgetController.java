@@ -150,7 +150,6 @@ public class BudgetController {
 	    BigDecimal budgetAmount= BigDecimal.TEN;
 	    BigDecimal spentAmount= budgetService.calculateTotalSpent(username, month, year, categoryId);
 	    BigDecimal remainingAmount = budgetAmount.subtract(spentAmount);
-
 	    BigDecimal usagePercentage = BigDecimal.ZERO;
 	    
 	    

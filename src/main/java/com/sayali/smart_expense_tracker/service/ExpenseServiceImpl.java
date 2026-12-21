@@ -98,4 +98,16 @@ public class ExpenseServiceImpl implements ExpenseService{
 		
 		return expenseRepository.calculateExpenseSummary(username, fromDate, toDate);
 	}
+	
+	@Override
+	public BigDecimal calculateTotalSpent(String username, Integer month, Integer year, Long categoryId) {
+
+	    LocalDate startDate = LocalDate.of(year, month, 1);
+	    LocalDate endDate = startDate.plusMonths(1);
+
+	    BigDecimal totalSpent = expenseRepository.calculateTotalSpent(
+	            username, startDate, endDate, categoryId);
+
+	    return totalSpent != null ? totalSpent : BigDecimal.ZERO;
+	}
 }

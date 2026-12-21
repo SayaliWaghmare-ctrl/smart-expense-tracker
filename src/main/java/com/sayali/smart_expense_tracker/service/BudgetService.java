@@ -21,6 +21,8 @@ public interface BudgetService {
 	
 	public List<Budget> getBudgetsForOverview(String username, int month, int year, Long categoryId);
 	
+	public BigDecimal calculateTotalBudget(String username, Integer month,Integer year, Long categoryId);
+	
 	public BigDecimal calculateTotalSpent(String username, Integer month,Integer year, Long categoryId);
 	
 }

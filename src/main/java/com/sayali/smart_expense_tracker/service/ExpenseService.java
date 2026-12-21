@@ -28,4 +28,6 @@ public interface ExpenseService {
 	public BigDecimal calculateLowestExpense(String username, LocalDate fromDate, LocalDate toDate);
 	
 	public List<ExpenseSourceSummary> calculateExxpenseBySource(String username, LocalDate fromDate, LocalDate toDate);
+
+	BigDecimal calculateTotalSpent(String username, Integer month, Integer year, Long categoryId);
 }

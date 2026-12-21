@@ -45,10 +45,10 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long>{
 			                          @Param("fromDate") LocalDate fromDate,
 			                          @Param("toDate") LocalDate toDate);
 	
-	@Query("SELECT COALESCE(SUM(e.amount), 0) FROM Expense e WHERE e.user.username = :username AND MONTH(e.date) = :month "
-		   + "AND YEAR(e.date) = :year AND (:categoryId IS NULL OR e.category.id = :categoryId)")
-		BigDecimal calculateTotalSpent(@Param("username") String username,
-		                               @Param("month") Integer month,
-		                               @Param("year") Integer year,
-		                               @Param("categoryId") Long categoryId);
+	@Query("SELECT SUM(e.amount) FROM Expense e WHERE e.user.username = :username AND e.expenseDate >= :startDate "
+		   +"AND e.expenseDate < :endDate AND (:categoryId IS NULL OR e.category.id = :categoryId)")
+	BigDecimal calculateTotalSpent(@Param("username") String username,
+		                           @Param("startDate") LocalDate startDate,
+		                           @Param("endDate") LocalDate endDate,
+		                           @Param("categoryId") Long categoryId);
 }
