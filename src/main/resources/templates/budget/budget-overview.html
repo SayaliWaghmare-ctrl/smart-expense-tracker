@@ -258,7 +258,7 @@
                     <div>
                         <span class="muted-label">Spent</span>
                         <strong>
-                            ₹<span th:text="${item.amount}">8500</span>
+                            ₹<span th:text="${item.spentAmount}">8500</span>
                         </strong>
                     </div>
 
@@ -329,13 +329,14 @@
         </div>
     </section>
 
+         <a th:href="@{/home}"><button class="back-btn">Cancel</button></a>
+         
     <!-- Footer Note -->
     <footer class="dashboard-footer">
         <i class="fa-solid fa-shield-halved"></i>
         Your budget overview is based on your recorded expenses for the selected month.
     </footer>
-
-           <a th:href="@{/home}"><button class="back-btn">Cancel</button></a>
+        
 </div>
 
 <script>

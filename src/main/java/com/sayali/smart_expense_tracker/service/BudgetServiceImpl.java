@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.sayali.smart_expense_tracker.entity.Budget;
+import com.sayali.smart_expense_tracker.entity.BudgetCategoryBreakdown;
 import com.sayali.smart_expense_tracker.entity.User;
 import com.sayali.smart_expense_tracker.repository.BudgetRepository;
 import com.sayali.smart_expense_tracker.repository.UserRepository;
@@ -91,6 +92,48 @@ public class BudgetServiceImpl implements BudgetService{
 	public BigDecimal calculateTotalSpent(String username, Integer month, Integer year, Long categoryId) {
 		// TODO Auto-generated method stub
 		return expenseService.calculateTotalSpent(username, month, year, categoryId);
+	}
+
+	@Override
+	public List<BudgetCategoryBreakdown> getCategoryBreakdown(String username, Integer month, Integer year, Long categoryId) {
+		
+		 List<Budget> budgets = budgetRepository.findBudgetsForOverview(username, month, year, categoryId);
+
+		    List<BudgetCategoryBreakdown> breakdownList = new java.util.ArrayList<>();
+
+		    for (Budget budget : budgets) {
+
+		        BigDecimal budgetAmount = budget.getAmount();
+
+		        BigDecimal spentAmount = expenseService.calculateTotalSpent(username,month,year,budget.getCategory().getId());
+
+		        if (spentAmount == null) {
+		            spentAmount = BigDecimal.ZERO;
+		        }
+
+		        BigDecimal remainingAmount = budgetAmount.subtract(spentAmount);
+
+		        BigDecimal usagePercentage = BigDecimal.ZERO;
+
+		        if (budgetAmount.compareTo(BigDecimal.ZERO) > 0) {
+
+		            usagePercentage = spentAmount
+		                    .multiply(BigDecimal.valueOf(100))
+		                    .divide(budgetAmount, 2,
+		                            java.math.RoundingMode.HALF_UP);
+		        }
+
+		        BudgetCategoryBreakdown dto = new BudgetCategoryBreakdown(
+		                                          budget.getCategory(),
+		                                          budgetAmount,
+		                                          spentAmount,
+		                                          remainingAmount,
+		                                          usagePercentage);
+
+		        breakdownList.add(dto);
+		    }
+
+		    return breakdownList;
 	}
 	
 }

@@ -2,10 +2,9 @@ package com.sayali.smart_expense_tracker.service;
 
 import java.math.BigDecimal;
 import java.util.List;
-
 import org.jspecify.annotations.Nullable;
-
 import com.sayali.smart_expense_tracker.entity.Budget;
+import com.sayali.smart_expense_tracker.entity.BudgetCategoryBreakdown;
 
 public interface BudgetService {
 
@@ -25,4 +24,5 @@ public interface BudgetService {
 	
 	public BigDecimal calculateTotalSpent(String username, Integer month,Integer year, Long categoryId);
 	
+	public List<BudgetCategoryBreakdown> getCategoryBreakdown(String username, Integer month, Integer year, Long categoryId);
 }

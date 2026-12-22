@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.sayali.smart_expense_tracker.entity.Budget;
+import com.sayali.smart_expense_tracker.entity.BudgetCategoryBreakdown;
 import com.sayali.smart_expense_tracker.entity.Categories;
 import com.sayali.smart_expense_tracker.entity.CategoryType;
 import com.sayali.smart_expense_tracker.repository.BudgetRepository;
@@ -159,7 +160,7 @@ public class BudgetController {
 	    			          .divide(budgetAmount, 2, RoundingMode.HALF_UP);
 	    }
 
-	    List<Budget> categoryBudgets = budgetService.getBudgetsForOverview(username, month, year, categoryId);
+	    List<BudgetCategoryBreakdown> categoryBudgets = budgetService.getCategoryBreakdown(username, month, year, categoryId);
 	    
 	    // Category List
         List<Categories> categories  = categoryRepository.findByUserUsernameAndType(username, CategoryType.EXPENSE);
@@ -178,7 +179,7 @@ public class BudgetController {
         model.addAttribute("usagePercentage", usagePercentage);
 	    
 	    // IMPORTANT: Always provide a list, even if it is empty
-	    model.addAttribute("categoryBudgets",budgetService.getCategoryBudgets(username, month, year));
+	  //  model.addAttribute("categoryBudgets",budgetService.getCategoryBudgets(username, month, year));
 
 		return "budget/budget-overview";	
 	}
