@@ -1,6 +1,7 @@
 package com.sayali.smart_expense_tracker.controller;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
@@ -147,12 +148,16 @@ public class BudgetController {
 	            .sorted(Comparator.reverseOrder())
 	            .toList();
 	    
-	    BigDecimal budgetAmount= BigDecimal.TEN;
+	    BigDecimal budgetAmount= budgetService.calculateTotalBudget(username, month, year, categoryId);
 	    BigDecimal spentAmount= budgetService.calculateTotalSpent(username, month, year, categoryId);
 	    BigDecimal remainingAmount = budgetAmount.subtract(spentAmount);
 	    BigDecimal usagePercentage = BigDecimal.ZERO;
 	    
-	    
+	    if(budgetAmount != null && budgetAmount.compareTo(BigDecimal.ZERO)>0)
+	    {
+	    	usagePercentage = spentAmount.multiply(BigDecimal.valueOf(100))
+	    			          .divide(budgetAmount, 2, RoundingMode.HALF_UP);
+	    }
 
 	    List<Budget> categoryBudgets = budgetService.getBudgetsForOverview(username, month, year, categoryId);
 	    
