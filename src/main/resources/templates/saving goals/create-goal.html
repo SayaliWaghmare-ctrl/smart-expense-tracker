@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Savings Goal | Smart Expense Tracker</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/create-goal.css}">
+</head>
+
+<body>
+
+<div class="goal-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div class="header-title">
+            <h2>
+                <i class="fa-solid fa-bullseye"></i>
+                Create Savings Goal
+            </h2>
+
+            <p>Set a target and start saving for your dreams.</p>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/savings-goals}" class="btn btn-light">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Goals
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- Main Form Container -->
+    <div class="goal-container">
+
+        <!-- Left Information Panel -->
+        <div class="goal-info-panel">
+
+            <div class="info-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <h2>Dream Big.<br>Save Smart.</h2>
+
+            <p>
+                Every small contribution brings you one step
+                closer to achieving your financial goals.
+                Start planning today and turn your dreams
+                into reality.
+            </p>
+
+            <div class="info-divider"></div>
+
+            <div class="example-goal">
+
+                <span class="example-label">Example Goal</span>
+
+                <h3>Buy Laptop</h3>
+
+                <div class="example-amount">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    80,000
+                </div>
+
+                <span class="example-caption">
+                    Your dream, your savings journey.
+                </span>
+
+            </div>
+
+            <div class="info-decoration">
+                <i class="fa-solid fa-laptop"></i>
+            </div>
+
+        </div>
+
+
+        <!-- Right Form Panel -->
+        <div class="goal-form-panel">
+
+            <div class="form-heading">
+                <h3>Goal Details</h3>
+                <p>Enter the details of your savings goal.</p>
+            </div>
+
+
+            <!-- Success / Error Messages -->
+            <div class="alert alert-success"
+                 th:if="${successMessage}"
+                 th:text="${successMessage}">
+            </div>
+
+            <div class="alert alert-danger"
+                 th:if="${errorMessage}"
+                 th:text="${errorMessage}">
+            </div>
+
+
+            <form th:action="@{/savings-goals/save}"
+                  th:object="${savingsGoal}"
+                  method="post">
+
+                <!-- Goal Name -->
+                <div class="form-group">
+
+                    <label for="goalName">
+                        Goal Name <span>*</span>
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-flag input-icon"></i>
+
+                        <input type="text"
+                               id="goalName"
+                               th:field="*{goalName}"
+                               placeholder="e.g. Buy Laptop"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <small class="field-error"
+                           th:if="${#fields.hasErrors('goalName')}"
+                           th:errors="*{goalName}">
+                    </small>
+
+                </div>
+
+
+                <!-- Target Amount -->
+                <div class="form-group">
+
+                    <label for="targetAmount">
+                        Target Amount (₹) <span>*</span>
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+
+                        <input type="number"
+                               id="targetAmount"
+                               th:field="*{targetAmount}"
+                               placeholder="Enter target amount"
+                               min="1"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <small class="field-error"
+                           th:if="${#fields.hasErrors('targetAmount')}"
+                           th:errors="*{targetAmount}">
+                    </small>
+
+                </div>
+
+
+                <!-- Target Date -->
+                <div class="form-group">
+
+                    <label for="targetDate">
+                        Target Date <span>*</span>
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-days input-icon"></i>
+
+                        <input type="date"
+                               id="targetDate"
+                               th:field="*{targetDate}"
+                               required>
+                    </div>
+
+                    <small class="field-error"
+                           th:if="${#fields.hasErrors('targetDate')}"
+                           th:errors="*{targetDate}">
+                    </small>
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                        <span class="optional">(Optional)</span>
+                    </label>
+
+                    <div class="textarea-wrapper">
+                        <textarea id="description"
+                                  th:field="*{description}"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Describe your savings goal...">
+                        </textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- Initial Savings Information -->
+                <div class="initial-savings-box">
+
+                    <div class="savings-icon">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                    </div>
+
+                    <div>
+                        <span>Initial Savings</span>
+                        <h4>₹0.00</h4>
+                        <small>
+                            Add contributions after creating your goal.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+
+                    <a th:href="@{/savings-goals}"
+                       class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Create Goal
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
