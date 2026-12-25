@@ -1,5 +1,6 @@
 package com.sayali.smart_expense_tracker.controller;
 
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.sayali.smart_expense_tracker.entity.Goals;
+import com.sayali.smart_expense_tracker.repository.SavingGoalRepository;
 import com.sayali.smart_expense_tracker.service.SavingGaolService;
 
 @Controller
@@ -18,6 +20,9 @@ public class SavingGoalsController {
 
 	@Autowired
 	SavingGaolService savingGoalService;
+	
+	@Autowired
+	SavingGoalRepository goalRepository;
 	
 	@GetMapping("/create-goals")
 	public String createGoals(Model model)
@@ -39,5 +44,16 @@ public class SavingGoalsController {
 			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
 		}
 		return "redirect:/savings-goals/create-goals";
+	}
+	
+	@GetMapping("/goal-list")
+	public String viewGoals(Model model, Authentication authentication)
+	{
+		String username = authentication.getName();
+		List<Goals> goalsList = goalRepository.findByUserUsername(username);
+		model.addAttribute("goalCards", goalsList);
+		
+		return "saving goals/view-goals";
+		
 	}
 }

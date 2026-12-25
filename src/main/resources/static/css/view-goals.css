@@ -1,0 +1,577 @@
+@charset "ISO-8859-1";
+
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f6fc;
+    color: #20243a;
+}
+
+.goals-page {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+
+/* ==============================
+   PAGE HEADER
+============================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.header-title h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.header-title h2 i {
+    color: #6658e8;
+    margin-right: 9px;
+}
+
+.header-title p {
+    font-size: 13px;
+    color: #777e91;
+}
+
+.create-goal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #6658e8, #5142d0);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.create-goal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(91, 75, 219, 0.2);
+}
+
+
+/* ==============================
+   ALERT MESSAGES
+============================== */
+
+.alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #e8f8ef;
+    color: #218653;
+}
+
+.alert-danger {
+    background: #fff0f0;
+    color: #d64545;
+}
+
+
+/* ==============================
+   SUMMARY CARDS
+============================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 18px rgba(40, 45, 90, 0.04);
+    transition: 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(40, 45, 90, 0.08);
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.summary-icon.purple {
+    background: #efedff;
+    color: #6658e8;
+}
+
+.summary-icon.green {
+    background: #e8f8ef;
+    color: #269d73;
+}
+
+.summary-icon.blue {
+    background: #e9f3ff;
+    color: #3989d5;
+}
+
+.summary-icon.orange {
+    background: #fff3e6;
+    color: #ed9a38;
+}
+
+.summary-details span {
+    color: #858ba0;
+    font-size: 11px;
+}
+
+.summary-details h3 {
+    color: #20243a;
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 6px;
+    word-break: break-word;
+}
+
+
+/* ==============================
+   GOALS SECTION
+============================== */
+
+.goals-section {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 18px rgba(40, 45, 90, 0.04);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-header h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    font-size: 12px;
+    color: #858ba0;
+}
+
+.goal-count {
+    background: #efedff;
+    color: #6658e8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+
+/* ==============================
+   GOALS GRID
+============================== */
+
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.goal-card {
+    border: 1px solid #eaebf2;
+    border-radius: 13px;
+    padding: 22px;
+    background: #ffffff;
+    transition: 0.3s ease;
+}
+
+.goal-card:hover {
+    border-color: #c9c3ff;
+    box-shadow: 0 6px 22px rgba(40, 45, 90, 0.07);
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   GOAL CARD HEADER
+============================== */
+
+.goal-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.goal-title-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.goal-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    background: #efedff;
+    color: #6658e8;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.goal-title-section h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.target-date {
+    color: #858ba0;
+    font-size: 10px;
+}
+
+.target-date i {
+    margin-right: 4px;
+}
+
+.status-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #e8f8ef;
+    color: #269d73;
+}
+
+.status-badge.completed {
+    background: #e8f8ef;
+    color: #269d73;
+}
+
+.status-badge.paused {
+    background: #fff3e6;
+    color: #d78b2c;
+}
+
+
+/* ==============================
+   AMOUNT DETAILS
+============================== */
+
+.amount-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    padding: 18px 0;
+    border-top: 1px solid #f0f0f5;
+    border-bottom: 1px solid #f0f0f5;
+}
+
+.amount-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.amount-item span {
+    font-size: 11px;
+    color: #858ba0;
+}
+
+.amount-item h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #34394f;
+    overflow-wrap: anywhere;
+}
+
+.amount-item .saved-amount {
+    color: #269d73;
+}
+
+.amount-item .remaining-amount {
+    color: #6658e8;
+}
+
+
+/* ==============================
+   PROGRESS SECTION
+============================== */
+
+.progress-section {
+    margin-top: 22px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 11px;
+}
+
+.progress-heading span {
+    font-size: 12px;
+    color: #777e91;
+    font-weight: 500;
+}
+
+.progress-heading strong {
+    font-size: 14px;
+    color: #6658e8;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #eeedf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8174f1, #5b4bdb);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+}
+
+.progress-caption span {
+    color: #999eae;
+    font-size: 10px;
+}
+
+
+/* ==============================
+   DESCRIPTION
+============================== */
+
+.goal-description {
+    font-size: 11px;
+    color: #858ba0;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   CARD ACTIONS
+============================== */
+
+.goal-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #f0f0f5;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.edit-btn {
+    background: #f2f1ff;
+    color: #6658e8;
+}
+
+.edit-btn:hover {
+    background: #e7e4ff;
+}
+
+.history-btn {
+    background: #edf5ff;
+    color: #3989d5;
+}
+
+.history-btn:hover {
+    background: #dfedff;
+}
+
+.add-savings-btn {
+    background: #6658e8;
+    color: #ffffff;
+    margin-left: auto;
+}
+
+.add-savings-btn:hover {
+    background: #5142d0;
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    background: #efedff;
+    color: #6658e8;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 13px;
+    color: #858ba0;
+    margin-bottom: 22px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1100px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .goals-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .goals-page {
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .summary-grid {
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .goals-section {
+        padding: 18px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .summary-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .summary-details h3 {
+        font-size: 18px;
+    }
+
+    .goal-card {
+        padding: 16px;
+    }
+
+    .goal-card-header {
+        flex-wrap: wrap;
+    }
+
+    .goal-actions {
+        gap: 7px;
+    }
+
+    .action-btn {
+        padding: 9px 10px;
+    }
+
+    .add-savings-btn {
+        margin-left: 0;
+    }
+}

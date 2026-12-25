@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Savings Goals | Smart Expense Tracker</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/view-goals.css}">
+</head>
+
+<body>
+
+<div class="goals-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div class="header-title">
+            <h2>
+                <i class="fa-solid fa-bullseye"></i>
+                My Savings Goals
+            </h2>
+
+            <p>Track your progress and achieve your financial dreams.</p>
+        </div>
+
+        <a th:href="@{/savings-goals/create-goals}"
+           class="create-goal-btn">
+
+            <i class="fa-solid fa-plus"></i>
+            Create Goal
+
+        </a>
+
+    </div>
+
+
+    <!-- SUCCESS / ERROR MESSAGES -->
+    <div class="alert alert-success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="alert alert-danger"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon purple">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <div class="summary-details">
+                <span>Total Goals</span>
+                <h3 th:text="${totalGoals}">0</h3>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+                <i class="fa-solid fa-piggy-bank"></i>
+            </div>
+
+            <div class="summary-details">
+                <span>Total Saved</span>
+
+                <h3>
+                    ₹<span th:text="${#numbers.formatDecimal(totalSaved, 1, 'POINT', 2, 'COMMA')}">0.00</span>
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div class="summary-details">
+                <span>Active Goals</span>
+                <h3 th:text="${activeGoals}">0</h3>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon orange">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div class="summary-details">
+                <span>Completed Goals</span>
+                <h3 th:text="${completedGoals}">0</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GOALS SECTION -->
+    <div class="goals-section">
+
+        <div class="section-header">
+
+            <div>
+                <h3>My Goals</h3>
+                <p>Monitor your savings journey.</p>
+            </div>
+
+            <span class="goal-count"
+                  th:text="${totalGoals} + ' Goals'">
+                0 Goals
+            </span>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" th:if="${#lists.isEmpty(goalCards)}">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <h3>No Savings Goals Yet</h3>
+
+            <p>
+                Start planning your financial future.
+                Create your first savings goal today!
+            </p>
+
+            <a th:href="@{/savings-goals/create-goals}"
+               class="create-goal-btn">
+
+                <i class="fa-solid fa-plus"></i>
+                Create Your First Goal
+
+            </a>
+
+        </div>
+
+
+        <!-- GOAL CARDS -->
+        <div class="goals-grid" th:unless="${#lists.isEmpty(goalCards)}">
+
+            <div class="goal-card"
+                 th:each="goal : ${goalCards}">
+
+                <!-- CARD HEADER -->
+                <div class="goal-card-header">
+
+                    <div class="goal-title-section">
+
+                        <div class="goal-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+
+                        <div>
+                            <h4 th:text="${goal.goalName}">Buy Laptop</h4>
+
+                            <span class="target-date">
+                                <i class="fa-regular fa-calendar"></i>
+
+                                Target:
+                                <span th:text="${#temporals.format(goal.targetDate, 'dd MMM yyyy')}">
+                                    31 Dec 2026
+                                </span>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <span class="status-badge"
+                          th:classappend="${#strings.toLowerCase(goal.status.name())}"
+                          th:text="${goal.status}">
+                        ACTIVE
+                    </span>
+
+                </div>
+
+
+                <!-- AMOUNT DETAILS -->
+                <div class="amount-grid">
+
+                    <div class="amount-item">
+
+                        <span>Target Amount</span>
+
+                        <h5>
+                            ₹<span th:text="${#numbers.formatDecimal(goal.targetAmount, 1, 'POINT', 2, 'COMMA')}">
+                                80,000.00
+                            </span>
+                        </h5>
+
+                    </div>
+
+
+                    <div class="amount-item">
+
+                        <span>Current Savings</span>
+
+                        <h5 class="saved-amount">
+                            ₹<span th:text="${#numbers.formatDecimal(goal.currentSavings, 1, 'POINT', 2, 'COMMA')}">
+                                30,000.00
+                            </span>
+                        </h5>
+
+                    </div>
+
+
+                    <div class="amount-item">
+
+                        <span>Remaining</span>
+
+                        <h5 class="remaining-amount">
+                            ₹<span th:text="${#numbers.formatDecimal(goal.remainingAmount, 1, 'POINT', 2, 'COMMA')}">
+                                50,000.00
+                            </span>
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="progress-section">
+                    <div class="progress-heading">
+                        <span>Goal Progress</span>
+                        <strong>
+                            <span th:text="${#numbers.formatDecimal(goal.progressPercentage, 1, 1)}">
+                                37.5
+                            </span>%
+                        </strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill"
+                             th:style="|width: ${goal.progressPercentage}%;|">
+                        </div>
+                    </div>
+
+                    <div class="progress-caption">
+                        <span>Progress towards your goal</span>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <p class="goal-description"
+                   th:if="${goal.description != null and !goal.description.isEmpty()}"
+                   th:text="${goal.description}">
+                    Saving for a new laptop.
+                </p>
+
+
+                <!-- CARD ACTIONS -->
+                <div class="goal-actions">
+                    <a th:href="@{/savings-goals/edit/{id}(id=${goal.id})}"
+                       class="action-btn edit-btn"
+                       th:if="${goal.status.name() == 'ACTIVE' or goal.status.name() == 'PAUSED'}">
+
+                        <i class="fa-solid fa-pen"></i>
+                        Edit
+                    </a>
+
+
+                    <a th:href="@{/savings-goals/{id}/contributions(id=${goal.id})}"
+                       class="action-btn history-btn">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        History
+                    </a>
+
+                    <a th:href="@{/savings-goals/{id}/add-contribution(id=${goal.id})}"
+                       class="action-btn add-savings-btn"
+                       th:if="${goal.status.name() == 'ACTIVE'}">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Savings
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
