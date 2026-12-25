@@ -1,24 +1,43 @@
 package com.sayali.smart_expense_tracker.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import com.sayali.smart_expense_tracker.entity.CreateGoals;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.sayali.smart_expense_tracker.entity.Goals;
+import com.sayali.smart_expense_tracker.service.SavingGaolService;
 
 @Controller
-@RequestMapping("/goals")
+@RequestMapping("/savings-goals")
 public class SavingGoalsController {
 
+	@Autowired
+	SavingGaolService savingGoalService;
+	
 	@GetMapping("/create-goals")
 	public String createGoals(Model model)
 	{
-         
-		model.addAttribute("savingsGoal", new CreateGoals());
+		model.addAttribute("savingsGoal", new Goals());
 		return "saving goals/create-goal";
 	}
 	
-	
+	@PostMapping("/save")
+	public String saveGoal(@ModelAttribute("savingsGoal") Goals goals, Authentication authentication, RedirectAttributes redirectAttributes)
+	{
+		try {
+		   String username = authentication.getName();
+		   savingGoalService.save(goals,username);
+		   redirectAttributes.addFlashAttribute("successMessage", "Goal added successfully !");
+		   
+		}catch(Exception e) {
+			
+			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+		}
+		return "redirect:/savings-goals/create-goals";
+	}
 }
