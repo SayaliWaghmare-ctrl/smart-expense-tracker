@@ -16,6 +16,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -59,6 +60,17 @@ public class Goals {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    @Column(name = "current_savings", precision = 12, scale = 2)
+    private BigDecimal currentSavings =BigDecimal.ZERO;
+    
+    @Transient
+    private BigDecimal remainingAmount;
+
+    @Transient
+    private Double progressPercentage;
+
+    @Transient
+    private BigDecimal monthlySavingsRequired;
 
     // Automatically set timestamps
     @PrePersist
@@ -75,11 +87,53 @@ public class Goals {
 
     // Getters and Setters
 
+    
+    
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public BigDecimal getCurrentSavings() {
+		return currentSavings;
+	}
+
+	public void setCurrentSavings(BigDecimal currentSavings) {
+		this.currentSavings = currentSavings;
+	}
+
+	public BigDecimal getRemainingAmount() {
+		return remainingAmount;
+	}
+
+	public void setRemainingAmount(BigDecimal remainingAmount) {
+		this.remainingAmount = remainingAmount;
+	}
+
+	public Double getProgressPercentage() {
+		return progressPercentage;
+	}
+
+	public void setProgressPercentage(Double progressPercentage) {
+		this.progressPercentage = progressPercentage;
+	}
+
+	public BigDecimal getMonthlySavingsRequired() {
+		return monthlySavingsRequired;
+	}
+
+	public void setMonthlySavingsRequired(BigDecimal monthlySavingsRequired) {
+		this.monthlySavingsRequired = monthlySavingsRequired;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	public void setId(Long id) {
         this.id = id;
     }
 

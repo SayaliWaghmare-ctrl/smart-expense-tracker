@@ -167,6 +167,22 @@
 
                 </div>
 
+               <div class="form-group">
+    
+                  <label for="currentSavings">Current Savings (₹)</label>
+                     <div class="input-wrapper">
+                        <i class="fa-solid fa-indian-rupee-sign input-icon"></i>
+                        
+                       <input type="number"
+                              id="currentSavings"
+                              th:field="*{currentSavings}"
+                              class="form-control"
+                              placeholder="Enter your current savings"
+                              min="0"
+                              step="0.01"
+                              value="0">
+                     </div>         
+               </div>
 
                 <!-- Target Date -->
                 <div class="form-group">
@@ -233,7 +249,7 @@
                 <!-- Form Actions -->
                 <div class="form-actions">
 
-                    <a th:href="@{/savings-goals}"
+                    <a th:href="@{/home}"
                        class="cancel-btn">
                         Cancel
                     </a>

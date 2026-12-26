@@ -13,6 +13,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.sayali.smart_expense_tracker.entity.Goals;
 import com.sayali.smart_expense_tracker.repository.SavingGoalRepository;
 import com.sayali.smart_expense_tracker.service.SavingGaolService;
+import com.sayali.smart_expense_tracker.dto.GoalProgressDTO;
 
 @Controller
 @RequestMapping("/savings-goals")
@@ -50,8 +51,8 @@ public class SavingGoalsController {
 	public String viewGoals(Model model, Authentication authentication)
 	{
 		String username = authentication.getName();
-		List<Goals> goalsList = goalRepository.findByUserUsername(username);
-		model.addAttribute("goalCards", goalsList);
+		List<Goals> goalCards = savingGoalService.getGoalsByUsername(username);
+		model.addAttribute("goalCards", goalCards);
 		
 		return "saving goals/view-goals";
 		
