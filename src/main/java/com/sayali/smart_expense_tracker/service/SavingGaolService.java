@@ -10,4 +10,6 @@ public interface SavingGaolService {
 	Goals save(Goals goals, String username);
 
 	void calculateGoalProgress(Goals goal);
+	
+	public void deleteGoal(Long id, String username);
 }

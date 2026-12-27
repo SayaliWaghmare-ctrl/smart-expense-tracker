@@ -104,4 +104,14 @@ public class SavingGaolServiceImpl implements SavingGaolService{
 	        return goalCards;
 	}
 
+	@Override
+	public void deleteGoal(Long id, String username) {
+		
+		Goals goal = goalRepository.findByIdAndUserUsername(id, username)
+	                                .orElseThrow(() ->
+	                                 new RuntimeException("Goal not found"));
+
+	    goalRepository.delete(goal);
+	}
+
 }

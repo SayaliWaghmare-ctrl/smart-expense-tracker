@@ -414,12 +414,42 @@ body {
 .goal-actions {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 22px;
+    gap: 12px;
+    /* margin-top: 22px;
     padding-top: 17px;
     border-top: 1px solid #f0f0f5;
-    flex-wrap: wrap;
+    flex-wrap: wrap; */
 }
+
+.btn-edit,
+.btn-delete {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.btn-edit {
+    color: #64748b;
+}
+
+.btn-delete {
+    color: #dc3545;
+}
+
+.btn-edit:hover {
+    color: #5b4bd8;
+}
+
+.btn-delete:hover {
+    color: #b02a37;
+}
+
+.goal-actions form {
+    margin: 0;
+}
+
 
 .action-btn {
     display: inline-flex;

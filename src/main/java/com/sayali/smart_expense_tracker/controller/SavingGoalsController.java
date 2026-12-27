@@ -1,5 +1,6 @@
 package com.sayali.smart_expense_tracker.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -10,6 +11,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.sayali.smart_expense_tracker.entity.GoalStatus;
 import com.sayali.smart_expense_tracker.entity.Goals;
 import com.sayali.smart_expense_tracker.repository.SavingGoalRepository;
 import com.sayali.smart_expense_tracker.service.SavingGaolService;
@@ -52,6 +55,27 @@ public class SavingGoalsController {
 	{
 		String username = authentication.getName();
 		List<Goals> goalCards = savingGoalService.getGoalsByUsername(username);
+		
+		long totalGoals = goalCards.size();
+
+		BigDecimal totalSaved = goalCards.stream()
+		                        .map(g -> g.getCurrentSavings() != null
+		                        ? g.getCurrentSavings()
+		                        : BigDecimal.ZERO)
+		                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+		long activeGoals = goalCards.stream()
+		        .filter(g -> g.getStatus() == GoalStatus.ACTIVE)
+		        .count();
+
+		long completedGoals = goalCards.stream()
+		        .filter(g -> g.getStatus() == GoalStatus.COMPLETED)
+		        .count();
+
+		model.addAttribute("totalGoals", totalGoals);
+		model.addAttribute("totalSaved", totalSaved);
+		model.addAttribute("activeGoals", activeGoals);
+		model.addAttribute("completedGoals", completedGoals);
 		model.addAttribute("goalCards", goalCards);
 		
 		return "saving goals/view-goals";
