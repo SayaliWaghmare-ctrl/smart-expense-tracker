@@ -114,4 +114,15 @@ public class SavingGaolServiceImpl implements SavingGaolService{
 	    goalRepository.delete(goal);
 	}
 
+	@Override
+	public void deleteSavingGaols(Long id) {
+		
+		if(! goalRepository.existsById(id))
+		{
+			throw new RuntimeException("Expense not found with id "+id);
+		}
+		
+		goalRepository.deleteById(id);
+	}
+
 }
